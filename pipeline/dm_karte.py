@@ -5,7 +5,9 @@ Oben: Foto über die ganze Breite (bild, bild_pos). KEIN Hinweis «Symbolbild» 
 Darunter: Label, Schlagzeile, Text, Quelle, Wortmarke.
 Seit 15.11.2026 (Entwurf «mehr Mehrwert»): Gibt es in pair.json pro Nachricht `karte_headline` und `punkte`
 ([["Das Wichtigste", "…"], ["Warum das zählt", "…"], ["Wie es weitergeht", "…"]]), zeigt die Karte die konkrete
-Schlagzeile und drei Abschnitte statt `text`. `headline` bleibt die (weniger konkrete) Vorschau für Reel und Story.
+Schlagzeile und drei Abschnitte statt `text`.
+Seit 30.11.2026 (Format «Warum»): Endet der Titel eines Abschnitts mit «?» (die Warum-Frage aus dem Reel), wird er
+als fette Frage statt als kleine Rubrik gesetzt. `headline` bleibt die (weniger konkrete) Vorschau für Reel und Story.
 Passt die Schriftgrösse automatisch an, falls der Text zu lang ist.
 Aufruf: python3 dm_karte.py pair.json out/
 """
@@ -80,12 +82,13 @@ def card(p, kind, base_dir):
       gap:40px;border-top:2px solid {muted}55}}
     .pk{{margin-top:.75em}} .pk:first-child{{margin-top:0}}
     .pt{{font-weight:700;font-size:.62em;letter-spacing:.14em;text-transform:uppercase;color:{muted};margin-bottom:.2em}}
+    .pq{{font-weight:700;font-size:.92em;line-height:1.25;margin-bottom:.25em}}
     .src{{font-size:22px;line-height:1.4;color:{muted};max-width:640px}}
     .wm{{font-family:'Inter Display';font-weight:800;font-size:38px;letter-spacing:-1px;white-space:nowrap}}
     """
     if d.get("punkte"):
         inhalt = '<div class="tx" id="t">' + "".join(
-            f'<div class="pk"><div class="pt">{esc(t)}</div><div>{esc(x)}</div></div>' for t, x in d["punkte"]) + '</div>'
+            f'<div class="pk"><div class="{"pq" if t.strip().endswith("?") else "pt"}">{esc(t)}</div><div>{esc(x)}</div></div>' for t, x in d["punkte"]) + '</div>'
     else:
         inhalt = f'<div class="tx" id="t">{esc(d["text"])}</div>'
     body = f"""<div class="c"><div class="ph">{photo}</div><div class="fade"></div>

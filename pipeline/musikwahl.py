@@ -12,6 +12,7 @@ Aufruf:
   python3 musikwahl.py <musik-repo> --bereich "<Bereich>" --nicht "Titel A,Titel B" out.wav
       -> wählt einen passenden Titel (nicht in --nicht = zuletzt gespielte), schneidet 12,8 s, gibt JSON aus
   python3 musikwahl.py <musik-repo> --titel "<Titel>" out.wav       -> bestimmten Titel schneiden
+  Option --dauer <s> (Standard 12,8; Reel v11 seit 30.11.2026: --dauer 10)
 """
 import json, random, subprocess, sys, tempfile, pathlib
 import numpy as np
@@ -68,7 +69,8 @@ def main(a):
             print(json.dumps({"fehler": "kein geeigneter Titel"}))
             sys.exit(2)
     e = kat[titel]
-    schneide(repo / e["datei"], e["start"], out)
+    dauer = float(a[a.index("--dauer") + 1]) if "--dauer" in a else DAUER
+    schneide(repo / e["datei"], e["start"], out, dauer)
     print(json.dumps({"titel": titel, "start": e["start"], "stimmung": e["stimmung"]}, ensure_ascii=False))
 
 
