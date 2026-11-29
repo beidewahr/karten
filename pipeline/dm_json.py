@@ -1,7 +1,7 @@
 """Beide wahr – schreibt gut.json und schlecht.json (ManyChat Dynamic Block v2) für das Format «Warum» (ab 30.11.2026).
 
-Inhalt pro Datei: Karte (Bild) + kurzer Text mit Hinweis auf das andere Warum und die nächste Ausgabe.
-ManyChat lädt die Datei per GET und zeigt die Nachrichten unverändert an.
+Inhalt pro Datei: nur die Karte (Bild). Den Folgetext («Willst du auch das … Warum?» + Quer-Knopf)
+liefert ManyChat selbst (seit 29.11.2026). ManyChat lädt die Datei per GET.
 
   python3 pipeline/dm_json.py pair.json <ordner-im-repo, z. B. karten/2026-11-30> <repo-wurzel>
   -> <repo-wurzel>/gut.json, <repo-wurzel>/schlecht.json
@@ -11,24 +11,17 @@ import json, pathlib, sys
 BASIS = "https://beidewahr.github.io/karten"
 
 
-def block(bild_url, text):
+def block(bild_url):
     return {"version": "v2", "content": {"type": "instagram", "messages": [
-        {"type": "image", "url": bild_url},
-        {"type": "text", "text": text}],
+        {"type": "image", "url": bild_url}],
         "actions": [], "quick_replies": []}}
 
 
 def main(pair_path, ordner, wurzel):
-    p = json.loads(pathlib.Path(pair_path).read_text(encoding="utf-8"))
-    nr = int(p["nr"])
-    weiter = f"Morgen um 19:30 kommt Nr. {nr + 1}."
-    texte = {
-        "gut": f"Willst du auch das schlechte Warum? Schreib S.\n{weiter}",
-        "schlecht": f"Willst du auch das gute Warum? Schreib G.\n{weiter}",
-    }
+    json.loads(pathlib.Path(pair_path).read_text(encoding="utf-8"))  # Prüfung: pair.json lesbar
     wurzel = pathlib.Path(wurzel)
     for kind in ("gut", "schlecht"):
-        d = block(f"{BASIS}/{ordner.strip('/')}/{kind}.png", texte[kind])
+        d = block(f"{BASIS}/{ordner.strip('/')}/{kind}.png")
         (wurzel / f"{kind}.json").write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("ok", wurzel / "gut.json", wurzel / "schlecht.json")
 
