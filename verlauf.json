@@ -163,6 +163,25 @@
    "stimmung": "filmisch",
    "quelle": "Meta Sound Collection"
   },
+  "stimmen_ab_zeile": 22,
+  "stimmen": 0,
+  "anteil_gut": null
+ },
+ {
+  "datum": "2026-12-01",
+  "nr": 12,
+  "bereich": "Gesellschaft & Alltag",
+  "thema": "Skifahren",
+  "gut": "Brüche an Unterschenkel/Sprunggelenk beim Skifahren dank gewichtsangepasster Auslösebindung stark zurückgegangen (BFU-Medienmitteilung 24.11.2026; swissinfo/Keystone-SDA)",
+  "schlecht": "Über 20 000 Knieverletzungen pro Jahr beim Skifahren, fast 40 % aller Skiverletzungen; Bindung löst bei langsamen Drehstürzen nicht aus (BFU 24.11.2026; swissinfo/Keystone-SDA)",
+  "warum_gut": "Warum gibt es weniger Beinbrüche?",
+  "warum_schlecht": "Warum leiden Skifahrer am Knie?",
+  "musik": {
+   "titel": "Bubble",
+   "start": 47.35,
+   "stimmung": "locker (Lo-Fi)",
+   "quelle": "Meta Sound Collection"
+  },
   "stimmen_ab_zeile": 22
  }
 ]
