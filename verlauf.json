@@ -182,6 +182,24 @@
    "stimmung": "locker (Lo-Fi)",
    "quelle": "Meta Sound Collection"
   },
+  "stimmen_ab_zeile": 22,
+  "stimmen": 0
+ },
+ {
+  "datum": "2026-12-02",
+  "nr": 13,
+  "bereich": "Gesundheit & Medizin",
+  "thema": "Dengue-Fieber",
+  "gut": "Wolbachia-Mücken senken Dengue-Infektionen bei Schulkindern in Belo Horizonte um rund 69 % (EVITA-Studie, ASTMH 21.11.2026; EurekAlert/Emory, Nature, Science)",
+  "schlecht": "Dengue-Erkrankungen seit 1990 mehr als verzwölffacht auf fast 38 Mio. pro Jahr; Erwärmung und Urbanisierung erweitern das Mückengebiet (IHME/GBD, Lancet Infect Dis, 01.12.2026; SZ/dpa, Nature)",
+  "warum_gut": "Warum schützen Mücken vor Dengue?",
+  "warum_schlecht": "Warum breitet sich Dengue aus?",
+  "musik": {
+   "titel": "The Time Is Now",
+   "start": 6.52,
+   "stimmung": "ruhig, zuversichtlich",
+   "quelle": "Meta Sound Collection"
+  },
   "stimmen_ab_zeile": 22
  }
 ]
